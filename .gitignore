@@ -1,0 +1,19 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+dist/
+*.zip
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Local operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Runtime and debug output
+*.log
+npm-debug.log*
