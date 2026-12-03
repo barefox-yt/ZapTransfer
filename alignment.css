@@ -1,0 +1,8 @@
+.connection-actions {
+  flex-direction: column;
+}
+
+.connection-state {
+  justify-content: center;
+  text-align: center;
+}

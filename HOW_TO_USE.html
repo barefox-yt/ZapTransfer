@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111817" />
+    <title>Large File Transfer Guide | How to Use ZapTransfer</title>
+    <meta name="description" content="Learn how to send large files and folders directly between browsers. Follow the Seed Token, approval, ZIP download, and resume steps; direct connections require compatible networks." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ZapTransfer" />
+    <meta property="og:title" content="Large File Transfer Guide | ZapTransfer" />
+    <meta property="og:description" content="Step-by-step instructions for direct browser-to-browser file transfers, ZIP downloads, and resuming interrupted transfers." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Large File Transfer Guide | ZapTransfer" />
+    <meta name="twitter:description" content="Learn to send files between browsers, receive a ZIP, and resume an interrupted transfer." />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <style>
+      :root { color-scheme: light; --ink: #17241f; --muted: #6f7c72; --green: #b7ee65; --green-dark: #36502b; --line: #e4e9df; --paper: #fff; --page: #f6f7f2; --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.65 var(--font); }
+      a { color: #496d39; text-underline-offset: 3px; }
+      .page { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 24px 0 64px; }
+      .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+      .brand { color: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: -.7px; text-decoration: none; }
+      .brand-mark { display: inline-grid; width: 27px; height: 27px; place-items: center; margin-right: 7px; border-radius: 8px; background: var(--green); color: var(--green-dark); }
+      .back { font-size: 12px; font-weight: 650; text-decoration: none; }
+      .hero { max-width: 700px; margin-bottom: 28px; }
+      .eyebrow { color: #71845e; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+      h1, h2, h3 { line-height: 1.2; }
+      h1 { margin: 9px 0 12px; font-size: clamp(36px, 6vw, 54px); letter-spacing: -2.5px; }
+      h2 { margin: 0 0 12px; font-size: 24px; letter-spacing: -.8px; }
+      h3 { margin: 0 0 5px; font-size: 16px; }
+      p { margin: 0 0 14px; color: var(--muted); }
+      .lede { max-width: 660px; font-size: 16px; }
+      .card { margin: 18px 0; padding: 26px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 12px 35px #26351d08; }
+      .card > p:last-child { margin-bottom: 0; }
+      figure { margin: 22px 0 8px; }
+      figure svg { display: block; width: 100%; height: auto; }
+      figcaption { margin-top: 9px; color: #859087; text-align: center; font-size: 11px; }
+      .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0; margin: 18px 0 0; list-style: none; counter-reset: step; }
+      .steps li { position: relative; min-height: 104px; padding: 18px 18px 16px 54px; border: 1px solid #e8ece4; border-radius: 11px; background: #fcfdfa; counter-increment: step; }
+      .steps li::before { position: absolute; top: 17px; left: 17px; display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; background: #edf5e6; color: #55743c; content: counter(step); font-size: 11px; font-weight: 800; }
+      .steps p { margin: 0; font-size: 13px; }
+      .steps strong { color: #334139; }
+      .note { margin: 15px 0 0; padding: 12px 14px; border-left: 3px solid #a6d765; border-radius: 0 8px 8px 0; background: #f8fbf3; color: #64745d; font-size: 13px; }
+      .warning { border-left-color: #e0b461; background: #fffaf0; color: #75633f; }
+      .checks { padding-left: 20px; margin: 10px 0 0; color: var(--muted); }
+      .checks li { padding: 3px 0; }
+      .checks strong { color: #344139; }
+      .callout-error { padding: 14px 16px; border: 1px solid #f0d7cf; border-radius: 10px; background: #fff5f2; color: #9c5346; }
+      .callout-error code { color: #824237; font-size: 12px; }
+      .flow-label { fill: #51614f; font: 700 13px var(--font); }
+      .flow-small { fill: #7d897d; font: 500 11px var(--font); }
+      .flow-tiny { fill: #738171; font: 700 9px var(--font); letter-spacing: 1px; }
+      .flow-title { fill: #26352b; font: 800 15px var(--font); }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 11px 12px; border-bottom: 1px solid #edf0ea; text-align: left; vertical-align: top; }
+      th { color: #697766; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+      td:first-child { width: 33%; color: #3d4c40; font-weight: 700; }
+      td { color: var(--muted); }
+      code { padding: 2px 5px; border-radius: 4px; background: #f0f3ed; color: #49603e; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .footer { margin-top: 24px; color: #89928a; text-align: center; font-size: 11px; }
+      @media (max-width: 640px) {
+        .page { width: min(100% - 24px, 940px); padding-top: 15px; }
+        .top { margin-bottom: 34px; }
+        .card { padding: 19px; }
+        .steps { grid-template-columns: 1fr; }
+        .steps li { min-height: auto; }
+        .flow-small { font-size: 9px; }
+        .flow-label { font-size: 11px; }
+      }
+    </style>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <a class="brand" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class="help-link" href="index.html">Transfer</a><a class="help-link" href="about-us.html">About</a><a class="help-link" href="HOW_TO_USE.html">How to use</a><a class="help-link" href="disclaimer.html">Disclaimer</a><a class="help-link" href="privacy-policy.html">Privacy</a><a class="help-link" href="terms-of-service.html">Terms</a>
+          <label class="theme-picker"><span aria-hidden="true">◐</span><select id="theme-select" aria-label="Choose color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="grey">Grey</option><option value="sunset">Sunset</option></select></label>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">QUICK START AND TROUBLESHOOTING</div>
+        <h1>Large file transfer: how to use ZapTransfer</h1>
+      <p class="lede">Use this step-by-step guide to send files and folders between browsers on compatible networks. Share a Seed Token, approve the receiver, then transfer an encrypted ZIP archive directly to their chosen save location without storing it in cloud storage.</p>
+      </section>
+
+      <section class="card" aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How the transfer works</h2>
+        <p>The Seed Token identifies a short-lived signaling session. The signaling service forwards connection details and the receiver's temporary username, but does not store file contents. After sender approval, WebRTC encrypts the data channel and attempts a direct route. If configured and needed, a TURN relay can carry the encrypted data; this uses relay bandwidth.</p>
+        <figure>
+          <svg viewBox="0 0 820 290" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="diagram-title">ZapTransfer connection and file path</title>
+            <desc id="diagram-desc">The sender shares a Seed Token with the receiver through a separate messaging app. The receiver requests access using a temporary username. The sender approves or rejects, then encrypted file data travels directly between browsers when possible or through a configured TURN relay if needed.</desc>
+            <defs>
+              <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--accent-strong)"/></marker>
+              <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--muted)"/></marker>
+            </defs>
+            <rect class="flow-node" x="12" y="18" width="230" height="104" rx="15"/>
+            <text x="34" y="48" class="flow-tiny">SENDER</text>
+            <text x="34" y="74" class="flow-title">Choose files or folders</text>
+            <text x="34" y="96" class="flow-small">Create and share Seed Token</text>
+            <rect class="flow-node" x="578" y="18" width="230" height="104" rx="15"/>
+            <text x="600" y="48" class="flow-tiny">RECEIVER</text>
+            <text x="600" y="74" class="flow-title">Paste Seed Token</text>
+            <text x="600" y="96" class="flow-small">Enter a name and request access</text>
+            <rect class="flow-node" x="320" y="20" width="180" height="87" rx="14"/>
+            <path class="flow-envelope" d="M350 46h120v41H350z"/>
+            <path class="flow-envelope-fold" d="m351 47 59 25 59-25"/>
+            <text x="410" y="99" text-anchor="middle" class="flow-small">Signaling service</text>
+            <path class="flow-arrow-muted" d="M242 70H310" marker-end="url(#arrow-muted)"/>
+            <text x="277" y="59" text-anchor="middle" class="flow-tiny">SEED TOKEN</text>
+            <path class="flow-arrow-muted" d="M510 70H576" marker-end="url(#arrow-muted)"/>
+            <text x="543" y="59" text-anchor="middle" class="flow-tiny">APPROVAL</text>
+            <path class="flow-arrow-direct" d="M242 70H260V218Q260 240 282 240H538Q560 240 560 218V82Q560 70 578 70" marker-end="url(#arrow-green)"/>
+            <rect class="flow-data-pill" x="247" y="194" width="326" height="43" rx="21"/>
+            <text x="410" y="221" text-anchor="middle" class="flow-label">Encrypted WebRTC file data</text>
+            <text x="410" y="271" text-anchor="middle" class="flow-small">Direct encrypted transfer · no file-data relay</text>
+          </svg>
+          <figcaption>Share the Seed Token privately; file data moves directly between the browsers. Some networks may block direct connections.</figcaption>
+        </figure>
+        <p class="note"><strong>Keep the Seed Token private.</strong> Anyone who has it can request a connection using any username. The sender must approve each request; a username is not proof of identity. Share the token only with the intended recipient.</p>
+      </section>
+
+      <section class="card" aria-labelledby="requirements">
+        <h2 id="requirements">Before you start</h2>
+        <ul class="checks">
+          <li>Both people need a current browser with WebRTC support and an internet connection. The sender and receiver must use separate devices or separate browser tabs.</li>
+          <li>For receiving large files and using resume, use current <strong>Chrome or Edge</strong> and open ZapTransfer using <strong>HTTPS or localhost</strong>. The receiver saves directly to disk using the browser's file picker.</li>
+          <li>Keep the transfer page open on both devices when possible. If interrupted, the receiver can resume from the last saved checkpoint (about every 4 MiB) using the same browser profile and saved file handle.</li>
+          <li>The signaling server must be running. For people in different locations, both open the same HTTPS deployment, with the app and signaling API served from the same origin.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="sending">
+        <h2 id="sending">Send files and folders</h2>
+        <figure>
+          <svg viewBox="0 0 820 126" role="img" aria-labelledby="send-steps-title send-steps-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="send-steps-title">Four steps for the sender</title>
+            <desc id="send-steps-desc">Select files or a folder, create and share a Seed Token, approve the receiver, then wait for the encrypted ZIP transfer.</desc>
+            <g>
+              <rect class="flow-step" x="4" y="10" width="194" height="100" rx="13"/><circle class="flow-step-number" cx="30" cy="37" r="14"/><text x="30" y="41" text-anchor="middle" class="flow-label">1</text><text x="53" y="40" class="flow-title">Choose items</text><text x="22" y="72" class="flow-small">Browse files or a folder,</text><text x="22" y="90" class="flow-small">or drag them into Send.</text>
+              <rect class="flow-step" x="210" y="10" width="194" height="100" rx="13"/><circle class="flow-step-number" cx="236" cy="37" r="14"/><text x="236" y="41" text-anchor="middle" class="flow-label">2</text><text x="259" y="40" class="flow-title">Create token</text><text x="228" y="72" class="flow-small">Select Create connection</text><text x="228" y="90" class="flow-small">and copy your Seed Token.</text>
+              <rect class="flow-step" x="416" y="10" width="194" height="100" rx="13"/><circle class="flow-step-number" cx="442" cy="37" r="14"/><text x="442" y="41" text-anchor="middle" class="flow-label">3</text><text x="465" y="40" class="flow-title">Share token</text><text x="434" y="72" class="flow-small">Send it to the receiver</text><text x="434" y="90" class="flow-small">in your trusted messenger.</text>
+              <rect class="flow-step" x="622" y="10" width="194" height="100" rx="13"/><circle class="flow-step-number" cx="648" cy="37" r="14"/><text x="648" y="41" text-anchor="middle" class="flow-label">4</text><text x="671" y="40" class="flow-title">Approve receiver</text><text x="640" y="72" class="flow-small">Check their username, then</text><text x="640" y="90" class="flow-small">approve or reject the request.</text>
+            </g>
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li><h3>Select files or a folder</h3><p>Open the <strong>Send</strong> tab and click the file area. Choose <strong>Choose files</strong> to select one or many files, or <strong>Choose a folder</strong> to include its contents. You can also drag files into the drop area. ZapTransfer keeps folder paths and packages the selection as a ZIP.</p></li>
+          <li><h3>Create the Seed Token</h3><p>Select <strong>Create connection</strong>. ZapTransfer gathers connection candidates, then displays your Seed Token. This may take a few seconds.</p></li>
+          <li><h3>Send the Seed Token</h3><p>Select <strong>Copy Seed Token</strong> and send the whole copied text using your usual trusted chat or another private channel. The token is not the file.</p></li>
+          <li><h3>Approve the request</h3><p>When the receiver enters a username and Seed Token, an approval dialog appears. Confirm you recognize the person, then select <strong>Approve Transfer</strong> or <strong>Reject Peer</strong>. Approval lets the browsers exchange connection details; it does not start the file transfer until the receiver picks a save location.</p></li>
+          <li><h3>Keep the page open</h3><p>Once the receiver chooses a save location, the sender streams the ZIP archive in small chunks. The progress bar shows how much has been sent. Keep the tab open until it says <strong>Transfer complete</strong>.</p></li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="receiving">
+        <h2 id="receiving">Receive a file</h2>
+        <ol class="steps">
+          <li><h3>Open the Receive tab</h3><p>Ask the sender to create a connection and send you their complete Seed Token through your trusted messaging channel.</p></li>
+          <li><h3>Choose a temporary username</h3><p>Enter a name the sender will recognize. It is temporary, is held only in the signaling server's memory, and is not an account or identity check.</p></li>
+          <li><h3>Request access</h3><p>Paste the Seed Token and select <strong>Request connection</strong>. Keep the page open while the sender reviews the request. If approved, connection setup continues automatically.</p></li>
+          <li><h3>Choose where to save</h3><p>After the sender connects, ZapTransfer displays the ZIP name, size, and item count. Select <strong>Choose save location</strong>, pick a destination for the archive, and confirm in your browser's file picker. Keep this browser profile; it remembers the file handle for resume.</p></li>
+          <li><h3>Wait for completion</h3><p>The receiver writes incoming ZIP chunks directly to the selected <code>.zip</code> file. Leave the browser tab open until the page says <strong>File saved successfully</strong>.</p></li>
+        </ol>
+        <p class="note warning"><strong>Check before accepting.</strong> The displayed filename and size come from the sender and are not proof of their identity. Only accept a transfer you expected from someone you trust.</p>
+      </section>
+
+      <section class="card" aria-labelledby="resume">
+        <h2 id="resume">Resume an interrupted transfer</h2>
+        <p>ZapTransfer commits receiver data to disk in checkpoints, roughly every 4 MiB. If the connection drops, the already saved portion stays available on the receiver device.</p>
+        <ol class="steps">
+          <li><h3>Reconnect the sender</h3><p>Keep or reopen the sender page, re-select the exact same files and folders, and choose <strong>Reconnect to resume</strong>. After refreshing, the browser matches the selection by relative path, size, and modified time. Keep the original items unchanged.</p></li>
+          <li><h3>Request approval again</h3><p>Share the fresh Seed Token with the receiver. They enter a temporary username and request access; approve the new request. Old tokens belong to the closed session and cannot reconnect it.</p></li>
+          <li><h3>Resume the saved file</h3><p>When the sender reconnects, select <strong>Resume transfer</strong> on the receiver. Grant write permission if the browser asks. ZapTransfer continues from the saved file's current length and keeps the existing partial contents.</p></li>
+          <li><h3>Continue to completion</h3><p>Keep both pages open and prevent either device from sleeping. Wait until the receiver reports <strong>File saved successfully</strong>. Only then is the file complete.</p></li>
+        </ol>
+        <p class="note warning"><strong>Resume requirements:</strong> The receiver must use the same device, browser profile, and saved ZIP file handle; the sender must choose the same unchanged files and folders. Resume storage uses browser IndexedDB and local storage, so clearing site data, private browsing, a lost permission, or browser storage cleanup may remove it. If resume is unavailable, choose a new save location and send again from the beginning. The browser only checkpoints every few MiB, so the most recent uncommitted data may need to be resent.</p>
+      </section>
+
+      <section class="card" aria-labelledby="error">
+        <h2 id="error">If the sender sees no request</h2>
+        <div class="callout-error">The receiver request depends on the signaling service. Confirm both people opened the same hosted app and that the server is running.</div>
+        <ul class="checks">
+          <li>Check the receiver pasted the full Seed Token and selected <strong>Request connection</strong>.</li>
+          <li>Verify the sender's tab is still open and showing the current Seed Token session.</li>
+          <li>Confirm both browsers can reach the same server URL and refresh with a fresh Seed Token if the session expired.</li>
+          <li>Sender approval is required; the receiver should keep the request page open until a decision arrives.</li>
+        </ul>
+        <p class="note">A temporary username only labels the approval request. It does not authenticate the receiver, so verify their identity through a separate trusted channel.</p>
+      </section>
+
+      <section class="card" aria-labelledby="troubleshooting">
+        <h2 id="troubleshooting">Troubleshooting and limits</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you see</th><th>What to try</th></tr></thead>
+            <tbody>
+              <tr><td>No approval popup appears</td><td>Check that the Node signaling server is running, both devices use the same HTTPS site, and the Seed Token is current. The sender page must remain open.</td></tr>
+              <tr><td><code>Signaling request failed (404)</code></td><td>The website is returning a hosting-provider 404 instead of the ZapTransfer API. The site owner must run the Node signaling server and route <code>/api/</code> to it. Verify with <code>curl -i https://your-domain/api/health</code>; a working deployment returns <code>200</code> with JSON.</td></tr>
+              <tr><td>Connection times out or fails</td><td>Check both devices have internet access and that the sender approved the request. A configured TURN relay may help with restrictive NATs, VPNs, or firewalls, but relayed transfers use server bandwidth. Try another network if available, or ask its administrator whether WebRTC connections are allowed.</td></tr>
+              <tr><td>Save location is unavailable</td><td>Use current Chrome or Edge, and open the page from HTTPS or <code>http://localhost</code>. A regular insecure HTTP website cannot use the browser's save-file picker.</td></tr>
+              <tr><td>Transfer stops partway</td><td>Reconnect using a fresh Seed Token and approval request, then select <strong>Resume transfer</strong> on the receiver. Use the same browser profile and unchanged sender selection. If the saved file handle is unavailable, choose a new save location and restart.</td></tr>
+              <tr><td>Request is rejected or expired</td><td>Confirm the sender recognizes the receiver, then create a fresh Seed Token and request again. Inactive requests expire automatically.</td></tr>
+              <tr><td>Signaling state is <code>closed</code></td><td>The sender's live connection was closed, commonly after refreshing the tab. Create a fresh Seed Token and request approval again. Keep the sender tab open and use a separate device or browser tab for the receiver.</td></tr>
+              <tr><td>Transfer is slower than expected</td><td>Speed depends on both devices and their internet or Wi-Fi connections. The app cannot guarantee a particular speed or prevent local network interference.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note warning"><strong>No cloud file storage.</strong> File data moves directly between browsers when possible. If a configured TURN relay is used, encrypted data passes through it and consumes its bandwidth; it is not saved to cloud storage. File size is practically limited by available disk space, browser stability, and connection quality.</p>
+      </section>
+
+      <section class="card" aria-labelledby="local-use">
+        <h2 id="local-use">Run it locally or share it remotely</h2>
+        <p>Run the app and signaling service together from the project folder with Node.js 18 or later:</p>
+        <p><code>node server.mjs</code></p>
+        <p>Open <code>http://localhost:8000</code>. For remote use, deploy this Node server behind an HTTPS reverse proxy and make sure requests to <code>/api/</code> reach the same server. Both users must open the same HTTPS origin. Optional TURN fallback requires the server-side <code>TURN_URLS</code> and <code>TURN_SHARED_SECRET</code> environment variables; never expose the shared secret in browser code. Check <code>/api/health</code> for <code>"turnConfigured":true</code>. A relay carries encrypted file data and uses relay bandwidth. The signaling process keeps usernames and connection details in memory only; it has no persistent database, and a restart clears active sessions. File contents are not stored by the signaling server.</p>
+      </section>
+
+    </main>
+    <footer class="site-footer page-footer">
+      <div class="footer-main">
+        <a class="footer-brand-link" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <p class="footer-description">Send files and folders directly between browsers, without cloud storage or file-data relays. Transfers require compatible networks and depend on your devices, storage, browser, and connection.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site information"><a href="about-us.html">About</a><a href="HOW_TO_USE.html">How to use</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="index.html">Transfer</a></nav>
+      <div class="footer-bottom"><a class="footer-owner" href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">© ZapTransfer, <span data-current-year>2026</span></a></div>
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>

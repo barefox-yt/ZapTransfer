@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111817" />
+    <title>ZapTransfer Privacy Policy | Data and File Handling</title>
+    <meta name="description" content="See what information ZapTransfer processes for peer-to-peer connections, how files are transferred, and what data may remain in your browser." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ZapTransfer" />
+    <meta property="og:title" content="ZapTransfer Privacy Policy | Data and File Handling" />
+    <meta property="og:description" content="Understand how ZapTransfer handles signaling data, temporary usernames, browser storage, and direct file transfers." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ZapTransfer Privacy Policy" />
+    <meta name="twitter:description" content="Learn what connection information is processed and how file contents and browser data are handled." />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body>
+    <main class="shell info-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class="help-link" href="index.html">Transfer</a><a class="help-link" href="about-us.html">About</a><a class="help-link" href="HOW_TO_USE.html">How to use</a><a class="help-link" href="disclaimer.html">Disclaimer</a><a class="help-link" href="privacy-policy.html">Privacy</a><a class="help-link" href="terms-of-service.html">Terms</a>
+          <label class="theme-picker"><span aria-hidden="true">◐</span><select id="theme-select" aria-label="Choose color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="grey">Grey</option><option value="sunset">Sunset</option></select></label>
+        </nav>
+      </header>
+      <article class="info-card">
+        <div class="eyebrow">YOUR PRIVACY</div>
+        <h1>Privacy Policy</h1>
+        <p class="info-lede">This policy explains what information ZapTransfer processes when you visit or use the service, why it is needed, and where it is kept.</p>
+        <p class="effective-date">Effective and last updated: December 1, 2026</p>
+
+        <h2>Who operates the service</h2>
+        <p>ZapTransfer is owned and operated by <a href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">BareFox Media Private Limited</a> (“we”, “us”, or “our”). The service does not require an account or ask you to submit a name, email address, or phone number to transfer files. The receiver may choose a temporary username to identify their connection request.</p>
+
+        <h2>Information processed to connect devices</h2>
+        <ul>
+          <li><strong>Signaling and connection data:</strong> The signaling service receives a short-lived Seed Token session, WebRTC offer/answer details, connection events, and the temporary username supplied by the receiver. This is used to locate the session and set up a peer connection.</li>
+          <li><strong>Temporary session data:</strong> The current signaling server keeps session and request data in process memory, not a persistent application database. Sessions expire after about 30 minutes. Pending requests expire after about five minutes. Usernames are cleared when requests are rejected, cancelled, completed, or expired; an interrupted active request may remain until it expires. A server restart clears active in-memory sessions.</li>
+          <li><strong>Files and file details:</strong> The sender’s browser prepares a ZIP locally. WebRTC encrypts the data channel between browsers. If a direct route is unavailable and a TURN relay is configured and selected, encrypted file contents pass through that relay but are not stored by ZapTransfer. The selected archive name, size, item count, and transfer identifier are shared with the receiver.</li>
+          <li><strong>Network information:</strong> Browsers use WebRTC and public STUN services to discover possible routes. The signaling service may briefly use the connecting IP address to limit repeated connection-setting requests. The other peer and STUN providers may process technical network information, including IP addresses. A configured TURN provider may also process connection metadata and IP addresses and relay encrypted traffic; review the operator’s privacy terms. TURN relay use consumes the relay server’s bandwidth.</li>
+        </ul>
+
+        <h2>Information kept in your browser</h2>
+        <p>ZapTransfer uses browser storage for its functions. Local storage can remember your selected color theme and sender resume details, such as relative file paths, file sizes, modification times, checksums, and archive details. IndexedDB can keep receiver resume information, including a browser file handle and transfer metadata. This information stays in that browser profile; it is not uploaded by the app. Your browser may retain the received partial ZIP at the save location you chose.</p>
+        <p>You can remove this information by clearing the site’s local storage and browser data. Doing so can remove saved resume state and prevent resuming a partial transfer. Browser permissions and storage cleanup policies also apply.</p>
+
+        <h2>Cookies, analytics, and hosting</h2>
+        <p>The current application code does not set advertising cookies or embed analytics trackers. The web host, reverse proxy, DNS provider, or other infrastructure used to publish the site may process technical request data or maintain operational logs under its own policies. Public STUN services are external services; review their privacy terms before use.</p>
+
+        <h2>How information is used and shared</h2>
+        <p>We process the short-lived signaling information to provide the connection-request, approval, and WebRTC setup functions. Temporary usernames, connection metadata, and the Seed Token are not proof of identity. The receiver shares the username with the sender as part of the approval request. We do not use the signaling application to inspect file contents or create user accounts.</p>
+
+        <h2>Security and your choices</h2>
+        <p>WebRTC encrypts the data channel between connected browsers, but no network service can promise absolute security. Keep Seed Tokens private, verify the receiver independently, and send only files you intend to share. Do not rely on the service as the only copy of important data. Choose a trusted save location and remove local browser data when appropriate.</p>
+
+        <h2>Changes and contact</h2>
+        <p>We may update this policy to reflect changes to the site or its operation. The effective date above will be changed when a revision is published. For privacy questions or requests, use the contact information provided by <a href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">BareFox Media Private Limited</a> on its website.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="footer-brand-link" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <p class="footer-description">Send files and folders directly between browsers, without cloud storage or file-data relays. Transfers require compatible networks and depend on your devices, storage, browser, and connection.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site information"><a href="about-us.html">About</a><a href="HOW_TO_USE.html">How to use</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="index.html">Transfer</a></nav>
+      <div class="footer-bottom"><a class="footer-owner" href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">© ZapTransfer, <span data-current-year>2026</span></a></div>
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111817" />
+    <title>ZapTransfer Disclaimer | Service Limits and Risks</title>
+    <meta name="description" content="Read ZapTransfer's disclaimer about direct connection availability, practical file-transfer limits, privacy, security, and user responsibilities." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ZapTransfer" />
+    <meta property="og:title" content="ZapTransfer Disclaimer | Service Limits and Risks" />
+    <meta property="og:description" content="Important information about connection availability, transfer limits, security, and using ZapTransfer responsibly." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ZapTransfer Disclaimer" />
+    <meta name="twitter:description" content="Service availability, practical limitations, and user responsibilities." />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body>
+    <main class="shell info-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class="help-link" href="index.html">Transfer</a><a class="help-link" href="about-us.html">About</a><a class="help-link" href="HOW_TO_USE.html">How to use</a><a class="help-link" href="disclaimer.html">Disclaimer</a><a class="help-link" href="privacy-policy.html">Privacy</a><a class="help-link" href="terms-of-service.html">Terms</a>
+          <label class="theme-picker"><span aria-hidden="true">◐</span><select id="theme-select" aria-label="Choose color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="grey">Grey</option><option value="sunset">Sunset</option></select></label>
+        </nav>
+      </header>
+      <article class="info-card">
+        <div class="eyebrow">IMPORTANT INFORMATION</div>
+        <h1>Disclaimer</h1>
+        <p class="info-lede">Please read these limitations before using ZapTransfer. This page describes the service as currently built; features and infrastructure may change.</p>
+
+        <h2>Availability and network routes</h2>
+        <p>ZapTransfer is provided on an “as available” basis. Successful transfer depends on both devices, browsers, available storage, and network conditions. Browsers attempt a direct WebRTC connection; a configured TURN relay may carry encrypted file data when needed and uses relay bandwidth. Firewalls, VPNs, routers, browser restrictions, or service interruptions may prevent or interrupt a transfer. There is no guarantee that a transfer will start, finish, resume, or meet a particular speed or file size.</p>
+        <p>Keep a separate copy of important files until the receiver confirms that the ZIP was saved and verified. If neither a direct route nor an available relay can establish a connection, the transfer will not proceed.</p>
+
+        <h2>Privacy and security</h2>
+        <p>WebRTC encrypts the data channel between connected browsers. The signaling service handles connection metadata and temporary usernames, not file contents. If TURN is used, encrypted file data passes through the relay server but is not stored by ZapTransfer. Network peers, STUN providers, and a configured TURN provider may process technical connection information such as IP addresses. No online transfer can be guaranteed completely secure or private.</p>
+        <p>Seed Tokens are bearer credentials: anyone who obtains a live token may request access. A temporary username identifies a request but does not verify a person. Share tokens privately, verify requests out-of-band, and approve only people you recognize.</p>
+
+        <h2>Your files and responsibilities</h2>
+        <p>You are responsible for deciding what to send, verifying the recipient, maintaining backups, and ensuring you have the rights and permissions required to share the selected content. The receiver is responsible for scanning, handling, and storing received files safely.</p>
+        <p>Nothing on this site is legal, security, or other professional advice. Descriptions of encryption, local storage, and connection behavior are explanatory summaries, not a guarantee of risk-free operation.</p>
+
+        <h2>Limits under applicable law</h2>
+        <p>To the extent permitted by applicable law, BareFox Media Private Limited disclaims implied warranties and is not responsible for indirect, incidental, or consequential loss arising from use or inability to use the service. Nothing here excludes or limits a right or liability that cannot lawfully be excluded or limited.</p>
+        <p>If you have questions about this disclaimer, visit <a href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">barefoxmedia.com</a>.</p>
+        <p class="effective-date">Last updated: December 1, 2026</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="footer-brand-link" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <p class="footer-description">Send files and folders directly between browsers, without cloud storage or file-data relays. Transfers require compatible networks and depend on your devices, storage, browser, and connection.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site information"><a href="about-us.html">About</a><a href="HOW_TO_USE.html">How to use</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="index.html">Transfer</a></nav>
+      <div class="footer-bottom"><a class="footer-owner" href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">© ZapTransfer, <span data-current-year>2026</span></a></div>
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>

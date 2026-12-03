@@ -1,0 +1,118 @@
+.file-picker-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+.file-picker-dialog::backdrop {
+  background: rgba(3, 10, 8, .64);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.file-picker-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 15px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  color: var(--accent-strong);
+  background: var(--soft-surface);
+  font-size: 24px;
+}
+
+.file-picker-dialog h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 20px/1.35 var(--display);
+  letter-spacing: -.4px;
+}
+
+.file-picker-dialog > p {
+  margin: 9px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.file-picker-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.file-picker-option {
+  display: flex;
+  min-height: 90px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--soft-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  text-align: left;
+  transition: border-color .15s, transform .15s, background .15s;
+}
+
+.file-picker-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent-strong) 10%, var(--paper));
+}
+
+.file-picker-option strong {
+  font-size: 12px;
+}
+
+.file-picker-option span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.file-picker-cancel {
+  min-height: 40px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--soft-surface);
+  font: 600 11px var(--font);
+}
+
+.file-picker-cancel:hover {
+  color: var(--ink);
+}
+
+.drop-zone[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .file-picker-dialog {
+    padding: 22px;
+  }
+
+  .file-picker-options {
+    grid-template-columns: 1fr;
+  }
+
+  .file-picker-option {
+    min-height: 72px;
+  }
+}

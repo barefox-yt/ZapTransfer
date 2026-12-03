@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111817" />
+    <title>Large File Transfer Without Cloud Upload | ZapTransfer</title>
+    <meta name="description" content="Send large files and folders directly between browsers with encrypted peer-to-peer transfer. No cloud uploads or file-data relay; compatible networks are required." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ZapTransfer" />
+    <meta property="og:title" content="Large File Transfer Without Cloud Upload | ZapTransfer" />
+    <meta property="og:description" content="Send large files and folders directly between browsers with encrypted peer-to-peer transfer. No cloud uploads or file-data relay; compatible networks are required." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Large File Transfer Without Cloud Upload" />
+    <meta name="twitter:description" content="Send large files and folders directly between browsers. Encrypted peer-to-peer transfer with no cloud uploads or file-data relay." />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="info.css" />
+<link rel="stylesheet" href="alignment.css" />
+<link rel="stylesheet" href="file-picker.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="ZapTransfer home">
+          <span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span>
+        </a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class="help-link" href="index.html">Transfer</a><a class="help-link" href="about-us.html">About</a><a class="help-link" href="HOW_TO_USE.html">How to use</a><a class="help-link" href="disclaimer.html">Disclaimer</a><a class="help-link" href="privacy-policy.html">Privacy</a><a class="help-link" href="terms-of-service.html">Terms</a>
+          <label class="theme-picker"><span aria-hidden="true">◐</span><select id="theme-select" aria-label="Choose color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="grey">Grey</option><option value="sunset">Sunset</option></select></label>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="sparkle">✳</span> YOUR FILES. YOUR WAY.</div>
+        <h1 id="page-title">Large file transfer<br /><span>without cloud uploads.</span></h1>
+        <p class="hero-copy">Transfer files and folders directly between browsers over an encrypted peer-to-peer connection. ZapTransfer does not upload or relay file data. Some network setups block direct connections, so transfers may not work everywhere.</p>
+      </section>
+
+      <section class="transfer-card" aria-label="File transfer">
+        <div class="tabs" role="tablist" aria-label="Choose transfer direction">
+          <button class="tab active" id="send-tab" role="tab" aria-selected="true" aria-controls="send-panel" type="button">↗ <span>Send</span></button>
+          <button class="tab" id="receive-tab" role="tab" aria-selected="false" aria-controls="receive-panel" type="button">↙ <span>Receive</span></button>
+        </div>
+
+        <section class="panel" id="send-panel" role="tabpanel" aria-labelledby="send-tab">
+          <div class="panel-heading">
+            <div><h2>Send files and folders</h2><p>Select as many items as you need; the receiver gets one ZIP archive.</p></div>
+          </div>
+<div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="file-picker-dialog">
+            <input id="file-input" type="file" multiple />
+            <input id="folder-input" type="file" webkitdirectory directory multiple />
+            <span class="upload-icon" aria-hidden="true">↑</span>
+<strong id="file-prompt">Choose files or a folder</strong>
+<span id="file-detail">Click to browse, or drop files here</span>
+          </div>
+          <div class="file-summary" id="file-summary" hidden>
+            <span class="file-icon" aria-hidden="true">▤</span>
+            <span class="file-name" id="file-name"></span>
+            <span class="file-size" id="file-size"></span>
+            <button class="icon-button" id="remove-file" type="button" aria-label="Clear selected files and folders">×</button>
+          </div>
+          <div class="connection-actions">
+            <button class="primary-button" id="create-offer" type="button" disabled>Create connection <span>→</span></button>
+            <div class="connection-state" id="send-state" aria-live="polite"><span class="state-indicator"></span><span>Waiting for files or folders</span></div>
+          </div>
+
+          <div class="signal-step" id="offer-step" hidden>
+            <div class="divider"><span>CONNECT YOUR DEVICES</span></div>
+            <p class="step-copy">Share this Seed Token with the receiver using your usual messaging app. It lets them request a connection; it contains no file data.</p>
+            <label class="field-label" for="offer-output">YOUR SEED TOKEN</label>
+            <textarea id="offer-output" readonly spellcheck="false" aria-label="Seed Token"></textarea>
+            <button class="secondary-button" id="copy-offer" type="button">Copy Seed Token <span>▣</span></button>
+            <div class="peer-waiting" id="peer-waiting" hidden><span class="state-indicator"></span><span>Waiting for a receiver to request access…</span></div>
+          </div>
+
+          <div class="transfer-progress" id="send-progress" hidden>
+            <div class="progress-copy"><span id="send-progress-label">Preparing transfer…</span><span id="send-progress-value">0%</span></div>
+            <div class="progress-track"><span id="send-progress-bar"></span></div>
+            <div class="progress-meta"><span id="send-progress-sent">0 B sent</span><span id="send-progress-speed"></span></div>
+          </div>
+        </section>
+
+        <section class="panel" id="receive-panel" role="tabpanel" aria-labelledby="receive-tab" hidden>
+          <div class="panel-heading">
+            <div><h2>Receive a file</h2><p>Choose a temporary name and request access.</p></div>
+          </div>
+          <div class="receive-intro"><span class="receive-symbol">↙</span><span>Ask someone you trust to create a connection and share their Seed Token with you. Files and folders arrive together as a ZIP archive.</span></div>
+          <label class="field-label" for="receiver-username">TEMPORARY USERNAME</label>
+          <input id="receiver-username" class="text-input" type="text" maxlength="32" autocomplete="off" placeholder="e.g. Alex" />
+          <label class="field-label" for="incoming-offer">SEED TOKEN</label>
+          <input id="incoming-offer" class="text-input token-input" type="text" autocomplete="off" placeholder="Paste the Seed Token here…" spellcheck="false" />
+          <button class="primary-button" id="create-answer" type="button">Request connection <span>→</span></button>
+          <div class="connection-state receive-state" id="receive-state" aria-live="polite"><span class="state-indicator"></span><span>Waiting for a Seed Token</span></div>
+
+          <div class="incoming-file" id="incoming-file" hidden>
+            <div class="divider"><span>INCOMING FILE</span></div>
+            <div class="incoming-file-row"><span class="file-icon">▤</span><span><strong id="incoming-name"></strong><small id="incoming-detail"></small></span></div>
+            <p class="step-copy">Choose where to save the ZIP archive. Each Seed Token allows one completed download. If interrupted, reconnect and resume from the saved partial archive.</p>
+            <button class="primary-button" id="accept-file" type="button">Choose save location <span>↓</span></button>
+          </div>
+
+          <div class="transfer-progress" id="receive-progress" hidden>
+            <div class="progress-copy"><span id="receive-progress-label">Receiving file…</span><span id="receive-progress-value">0%</span></div>
+            <div class="progress-track"><span id="receive-progress-bar"></span></div>
+            <div class="progress-meta"><span id="receive-progress-received">0 B received</span><span id="receive-progress-speed"></span></div>
+          </div>
+        </section>
+
+        <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+        <footer class="card-footer"><span class="lock-icon">⌑</span> Encrypted peer-to-peer transfer <span class="footer-dot">·</span> No account needed</footer>
+      </section>
+
+      <dialog class="peer-request-dialog" id="peer-request-dialog" aria-labelledby="peer-request-title">
+        <div class="request-icon" aria-hidden="true">↙</div>
+        <h2 id="peer-request-title"><span id="requesting-username"></span> is requesting your uploads</h2>
+        <p>Only approve people you expect to receive files from.</p>
+        <div class="request-actions">
+          <button class="approve-button" id="approve-transfer" type="button">Approve Transfer</button>
+          <button class="reject-button" id="reject-peer" type="button">Reject Peer</button>
+        </div>
+      </dialog>
+<dialog class="file-picker-dialog" id="file-picker-dialog" aria-labelledby="file-picker-title">
+<div class="file-picker-mark" aria-hidden="true">↑</div>
+<h2 id="file-picker-title">Add files to your transfer</h2>
+<p>Choose individual files or a folder. You can add more than once.</p>
+<div class="file-picker-options">
+<button class="file-picker-option" id="browse-files" type="button"><strong>Choose files</strong><span>Select one or more files</span></button>
+<button class="file-picker-option" id="choose-folder" type="button"><strong>Choose a folder</strong><span>Add everything inside</span></button>
+</div>
+<button class="file-picker-cancel" id="close-file-picker" type="button">Cancel</button>
+</dialog>
+
+      <section class="trust-row" aria-label="How ZapTransfer works">
+        <div><span class="trust-icon">◎</span><span><strong>Direct by design</strong><small>Your file is not stored in cloud storage.</small></span></div>
+        <div><span class="trust-icon">⌁</span><span><strong>Private connection</strong><small>Encrypted between your devices.</small></span></div>
+        <div><span class="trust-icon">◷</span><span><strong>No size tiers</strong><small>Stream straight to disk.</small></span></div>
+      </section>
+
+      <p class="fine-print">ZapTransfer attempts an encrypted direct peer-to-peer connection and may use a configured TURN relay when needed. If relayed, encrypted file data passes through the relay server and uses its bandwidth. Files are not saved to cloud storage.</p>
+      <section class="seo-content" aria-labelledby="large-transfer-heading">
+        <h2 id="large-transfer-heading">Large file transfer without cloud uploads</h2>
+        <p>ZapTransfer is a browser-based way to send large files and folders between devices without saving them to cloud storage. The sender’s browser prepares a ZIP archive locally, then streams it over an encrypted WebRTC connection. The browsers attempt a direct route; if a configured TURN relay is used, encrypted file data passes through that relay and consumes its bandwidth.</p>
+        <div class="seo-faq">
+          <div>
+            <h3>How do I transfer a large file online?</h3>
+            <p>Select files or a folder, create a Seed Token, and share it with the person receiving the files. They request access, you approve the request, and the ZIP transfers over an encrypted WebRTC connection, directly when possible or through a configured TURN relay if needed.</p>
+          </div>
+          <div>
+            <h3>Is ZapTransfer a cloud transfer service?</h3>
+            <p>ZapTransfer avoids cloud file storage. Connection setup uses a signaling service and public STUN servers; a TURN relay may carry encrypted file data when configured and needed, using relay bandwidth.</p>
+          </div>
+          <div>
+            <h3>Is there a file-size limit?</h3>
+            <p>ZapTransfer does not impose a fixed file-size tier, but transfers are not literally unlimited. Available disk space, browser capabilities, network stability, and the ability to establish a direct connection determine what can be sent.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="footer-brand-link" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <p class="footer-description">Send files and folders directly between browsers, without cloud storage or file-data relays. Transfers require compatible networks and depend on your devices, storage, browser, and connection.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site information"><a href="about-us.html">About</a><a href="HOW_TO_USE.html">How to use</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="index.html">Transfer</a></nav>
+      <div class="footer-bottom"><a class="footer-owner" href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">© ZapTransfer, <span data-current-year>2026</span></a></div>
+    </footer>
+    <script src="theme.js"></script>
+    <script src="zip.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111817" />
+    <title>About ZapTransfer | Direct File Sharing</title>
+    <meta name="description" content="Learn how ZapTransfer sends files directly between browsers without cloud storage or file-data relays, and who operates the service." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ZapTransfer" />
+    <meta property="og:title" content="About ZapTransfer | Direct File Sharing" />
+    <meta property="og:description" content="Learn about ZapTransfer's encrypted browser-to-browser file transfers, optional TURN relay, and operator, BareFox Media Private Limited." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="About ZapTransfer" />
+    <meta name="twitter:description" content="How encrypted ZapTransfer transfers and optional TURN relay work, and who operates the service." />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body>
+    <main class="shell info-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class="help-link" href="index.html">Transfer</a><a class="help-link" href="about-us.html">About</a><a class="help-link" href="HOW_TO_USE.html">How to use</a><a class="help-link" href="disclaimer.html">Disclaimer</a><a class="help-link" href="privacy-policy.html">Privacy</a><a class="help-link" href="terms-of-service.html">Terms</a>
+          <label class="theme-picker"><span aria-hidden="true">◐</span><select id="theme-select" aria-label="Choose color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="grey">Grey</option><option value="sunset">Sunset</option></select></label>
+        </nav>
+      </header>
+      <article class="info-card">
+        <div class="eyebrow">ABOUT ZAPTRANSFER</div>
+        <h1>Files, straight to each other.</h1>
+        <p class="info-lede">ZapTransfer is a browser-based tool for sending files between people around the world. Choose files or folders, package the selection as a ZIP locally, and transfer it over an encrypted WebRTC connection without saving it to cloud storage.</p>
+
+        <h2>How it works</h2>
+        <ol>
+          <li>The sender selects one or more files, folders, or dropped items. ZapTransfer prepares a ZIP archive locally.</li>
+          <li>The sender shares a short-lived Seed Token with the intended receiver.</li>
+          <li>The receiver enters a temporary username and requests access. The sender reviews the request and approves or rejects it.</li>
+          <li>After approval, the browsers attempt an encrypted WebRTC connection, directly when possible. If configured and needed, a TURN relay can carry encrypted file data and use relay bandwidth. The receiver chooses where to save the ZIP; interrupted transfers may be resumed when browser and file-handle requirements are met.</li>
+        </ol>
+        <p>The signaling service exchanges short-lived connection setup information. Public STUN services help browsers discover possible direct routes. When configured, TURN can relay encrypted file data if a direct route is unavailable; this uses the relay server’s bandwidth. Network restrictions can still prevent WebRTC connections.</p>
+
+        <h2>Who operates ZapTransfer?</h2>
+        <p>ZapTransfer is owned and operated by <a href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">BareFox Media Private Limited</a>. Visit <a href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">barefoxmedia.com</a> for information about the company.</p>
+        <div class="info-callout"><p><strong>No cloud file storage.</strong> ZapTransfer does not require an account or store transferred archives. File contents move directly between browsers when possible; a configured TURN relay may carry encrypted data if needed and uses relay bandwidth. Browser storage may keep local theme and resume information on each device.</p></div>
+        <p class="effective-date">Last updated: December 1, 2026</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="footer-brand-link" href="index.html" aria-label="ZapTransfer home"><span class="brand-surface"><img class="brand-logo" src="assets/zaptransfer-logo.png" alt="ZapTransfer" /></span></a>
+        <p class="footer-description">Send files and folders directly between browsers, without cloud storage or file-data relays. Transfers require compatible networks and depend on your devices, storage, browser, and connection.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site information"><a href="about-us.html">About</a><a href="HOW_TO_USE.html">How to use</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="index.html">Transfer</a></nav>
+      <div class="footer-bottom"><a class="footer-owner" href="https://barefoxmedia.com" target="_blank" rel="noopener noreferrer">© ZapTransfer, <span data-current-year>2026</span></a></div>
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>

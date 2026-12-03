@@ -1,0 +1,15 @@
+{
+  "name": "zaptransfer",
+  "version": "1.0.0",
+  "description": "Browser-to-browser peer-to-peer file transfer with optional TURN relay.",
+  "author": "Samarth Mahobia",
+  "homepage": "https://barefox.cloud/",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
